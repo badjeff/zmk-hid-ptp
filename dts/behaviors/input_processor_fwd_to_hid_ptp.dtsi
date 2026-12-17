@@ -1,0 +1,12 @@
+/*
+ * Copyright (c) 2020 The ZMK Contributors
+ *
+ * SPDX-License-Identifier: MIT
+ */
+
+/ {
+    /omit-if-no-ref/ zipftp: input_processor_fwd_to_hid_ptp {
+        compatible = "zmk,input-processor-fwd-to-hid-ptp";
+        #input-processor-cells = <0>;
+    };
+};

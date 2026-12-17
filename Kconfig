@@ -1,0 +1,28 @@
+# HID Precision Touchpad module
+#
+# Copyright (c) 2026 The ZMK Contributors
+#
+# SPDX-License-Identifier: MIT
+#
+
+DT_COMPAT_ZMK_HID_PTP := zmk,hid-ptp
+
+config ZMK_HID_PTP
+    bool "Enable HID Precision Touchpad"
+    default $(dt_compat_enabled,$(DT_COMPAT_ZMK_HID_PTP))
+    help
+      Enabled automatically when a zmk,hid-ptp node is present.
+
+DT_COMPAT_ZMK_INPUT_PROCESSOR_FWD_TO_HID_PTP := zmk,input-processor-fwd-to-hid-ptp
+config ZMK_INPUT_PROCESSOR_FWD_TO_HID_PTP
+    bool
+    default $(dt_compat_enabled,$(DT_COMPAT_ZMK_INPUT_PROCESSOR_FWD_TO_HID_PTP))
+
+DT_COMPAT_ZMK_BEHAVIOR_HID_PTP_KEY_PRESS := zmk,behavior-hid-ptp-key-press
+config ZMK_BEHAVIOR_HID_PTP_KEY_PRESS
+    bool
+    default $(dt_compat_enabled,$(DT_COMPAT_ZMK_BEHAVIOR_HID_PTP_KEY_PRESS))
+
+module = ZMK_HID_PTP
+module-str = ZMK_HID_PTP
+source "${ZEPHYR_BASE}/subsys/logging/Kconfig.template.log_config"

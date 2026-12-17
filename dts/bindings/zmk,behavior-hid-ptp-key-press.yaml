@@ -1,0 +1,9 @@
+# Copyright (c) 2026 The ZMK Contributors
+#
+# SPDX-License-Identifier: MIT
+
+description: HID PTP key press behavior
+
+compatible: "zmk,behavior-hid-ptp-key-press"
+
+include: one_param.yaml

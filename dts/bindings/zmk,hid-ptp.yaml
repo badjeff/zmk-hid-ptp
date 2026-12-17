@@ -1,0 +1,94 @@
+# Copyright (c) 2026 The ZMK Contributors
+# SPDX-License-Identifier: MIT
+
+description: HID Precision Touchpad instance (Windows PTP / macOS multitouch)
+
+compatible: "zmk,hid-ptp"
+
+include: base.yaml
+
+properties:
+  reg:
+    required: true
+    description: Numeric instance identity; input processors select it with hid-reg.
+
+  hid-binding-num:
+    type: int
+    default: 1
+    description: Number appended to "HID_" to locate the USB HID device.
+
+  report-id:
+    type: int
+    default: 1
+    description: HID report ID of the multi-touch input report.
+
+  usage:
+    type: int
+    default: 0x05
+    description: Generic Desktop usage on the application collection (Touch Pad).
+
+  contact-count-max:
+    type: int
+    default: 3
+    description: Contact Count Maximum declared to the host (3..5 per PTP spec).
+
+  logical-x-max:
+    type: int
+    default: 7612
+    description: Logical maximum for raw X coordinates.
+
+  logical-y-max:
+    type: int
+    default: 5065
+    description: Logical maximum for raw Y coordinates.
+
+  physical-x:
+    type: int
+    default: 1600
+    description: Physical X extent in 0.01 cm (Apple scale).
+
+  physical-y:
+    type: int
+    default: 1149
+    description: Physical Y extent in 0.01 cm (Apple scale).
+
+  button-count:
+    type: int
+    default: 1
+    description: Number of touchpad buttons exposed in the input report.
+
+  ble-report-queue-size:
+    type: int
+    default: 20
+    description: Number of touchpad reports queued for BLE notification.
+
+  caps-report-id:
+    type: int
+    default: 2
+    description: Feature report ID for device capabilities.
+
+  hqa-report-id:
+    type: int
+    default: 3
+    description: Feature report ID for the PTPHQA certification blob.
+
+  input-mode-report-id:
+    type: int
+    default: 8
+    description: Feature report ID for the PTP input-mode selection.
+
+  function-switch-report-id:
+    type: int
+    default: 5
+    description: Feature report ID for the surface/button switches.
+
+  hqa-blob:
+    type: uint8-array
+    description: Optional 256-byte PTPHQA blob; a default is used when absent.
+
+  keepalive-interval-ms:
+    type: int
+    default: 0
+    description: |
+      Interval for re-sending PTP contact frames while touching. 0 disables it.
+      Windows-only workaround for hosts that need a steady report stream.

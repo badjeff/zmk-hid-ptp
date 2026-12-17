@@ -1,0 +1,35 @@
+# Copyright (c) 2020 The ZMK Contributors
+# SPDX-License-Identifier: MIT
+
+description: Input processor forwarding absolute touch events to a PTP HID instance
+
+compatible: "zmk,input-processor-fwd-to-hid-ptp"
+
+include: ip_zero_param.yaml
+
+properties:
+  hid-reg:
+    type: int
+    required: false
+    default: 0
+    description: reg value of the zmk,hid-ptp instance that receives events.
+
+  feed-forward:
+    type: boolean
+    description: Pass the event to the next input processor instead of stopping the chain.
+
+  trans-until-host-ready:
+    type: boolean
+    description: |
+      Failover chain mode. Until the host completes the PTP feature handshake
+      (SET_FEATURE input mode 3 on this instance's hid-reg), pass events to the
+      next input processor and emit no PTP reports. Once ready, consume events
+      and report to zmk,hid-ptp only. Re-arms on host disconnect.
+
+  mt-slot-offset:
+    type: int
+    required: false
+    default: 0
+    description: |
+      Added to INPUT_ABS_MT_SLOT values before selecting the PTP contact slot.
+      Use 2 for a second two-slot touchpad to become contacts 2 and 3.
