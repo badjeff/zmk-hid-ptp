@@ -17,6 +17,10 @@ It adds a new isolated secondary PTP HID Usage page to ZMK.
   starts reporting touches to it.
 - Built as a sandbox for custom HID descriptors, without modifying the ZMK tree.
 
+## What peripheral it supports
+
+This module had been tested with [bdm-020-touchpad-zephyr-module](https://github.com/badjeff/bdm-020-touchpad-zephyr-module), a Zephyr input driver for the maXTouch touchpad found in the PlayStation 5 DualSense BDM-020 controller. Other digitizer drivers output `INPUT_ABS_MT_SLOT` / `INPUT_ABS_X` / `INPUT_ABS_Y` / `INPUT_ABS_Z` absolute input reports code should work too.
+
 ## Installation
 
 Include this project in your ZMK's west manifest in `config/west.yml`:
